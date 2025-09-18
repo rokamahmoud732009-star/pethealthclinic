@@ -1,0 +1,346 @@
+		<nav id="main-navbar" style="position:fixed;top:0;left:0;width:100vw;z-index:1000;background:rgba(255,255,255,0.97);box-shadow:0 2px 12px rgba(93,64,55,0.08);display:flex;justify-content:center;align-items:center;height:64px;backdrop-filter:blur(6px);border-bottom:1.5px solid #eee;">
+				<div style="font-weight:bold;color:#5D4037;font-size:1.3rem;margin-right:48px;letter-spacing:1px;display:flex;align-items:center;gap:8px;">
+						<img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Clinic Logo" style="width:32px;height:32px;vertical-align:middle;"> Pet Health Clinic
+				</div>
+				<a href="index.html" class="nav-link" style="margin:0 14px;padding:6px 16px;border-radius:18px;color:#5D4037;text-decoration:none;font-weight:bold;transition:background 0.2s;">Home</a>
+				<a href="about.html" class="nav-link" style="margin:0 14px;padding:6px 16px;border-radius:18px;color:#5D4037;text-decoration:none;font-weight:bold;transition:background 0.2s;">About</a>
+				<a href="services.html" class="nav-link" style="margin:0 14px;padding:6px 16px;border-radius:18px;color:#5D4037;text-decoration:none;font-weight:bold;transition:background 0.2s;">Services</a>
+				<a href="blog.html" class="nav-link" style="margin:0 14px;padding:6px 16px;border-radius:18px;color:#5D4037;text-decoration:none;font-weight:bold;transition:background 0.2s;">Blog</a>
+				<a href="contact.html" class="nav-link" style="margin:0 14px;padding:6px 16px;border-radius:18px;color:#5D4037;text-decoration:none;font-weight:bold;transition:background 0.2s;">Contact</a>
+		</nav>
+		<div style="height:64px;"></div>
+		<script>
+			// Highlight active nav link
+			const navLinks = document.querySelectorAll('.nav-link');
+			navLinks.forEach(link => {
+				if (window.location.pathname.endsWith(link.getAttribute('href'))) {
+					link.style.background = '#FFAB91';
+					link.style.color = '#5D4037';
+				}
+				link.addEventListener('mouseover', () => {
+					link.style.background = '#80DEEA';
+					link.style.color = '#fff';
+				});
+				link.addEventListener('mouseout', () => {
+					if (window.location.pathname.endsWith(link.getAttribute('href'))) {
+						link.style.background = '#FFAB91';
+						link.style.color = '#5D4037';
+					} else {
+						link.style.background = 'none';
+						link.style.color = '#5D4037';
+					}
+				});
+			});
+		</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Pet Health Clinic | Home</title>
+	<link rel="stylesheet" href="../css/style.css">
+	<style>
+		.hero-bg {
+			background: linear-gradient(rgba(255,171,145,0.7), rgba(128,222,234,0.6)), url('https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+			color: #fff;
+			text-align: center;
+			padding: 120px 20px 80px 20px;
+			border-radius: 0 0 40px 40px;
+			box-shadow: 0 8px 32px rgba(93,64,55,0.08);
+		}
+		.hero-bg h1 {
+			font-size: 3rem;
+			margin-bottom: 20px;
+			font-weight: bold;
+			letter-spacing: 1px;
+		}
+		.hero-bg p {
+			font-size: 1.3rem;
+			margin-bottom: 30px;
+		}
+		.hero-bg .btn {
+			background: #FFAB91;
+			color: #5D4037;
+			font-size: 1.1rem;
+			padding: 15px 40px;
+			border-radius: 30px;
+			border: none;
+			box-shadow: 0 2px 8px rgba(93,64,55,0.08);
+			transition: background 0.2s;
+		}
+		.hero-bg .btn:hover {
+			background: #80DEEA;
+			color: #fff;
+		}
+		.section-title {
+			text-align: center;
+			color: #5D4037;
+			margin-top: 60px;
+			margin-bottom: 30px;
+			font-size: 2.2rem;
+		}
+		.services-row {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 30px;
+			margin-bottom: 40px;
+		}
+		.service-card {
+			background: #fff;
+			border-radius: 18px;
+			box-shadow: 0 4px 16px rgba(93,64,55,0.08);
+			width: 260px;
+			padding: 30px 20px 20px 20px;
+			text-align: center;
+			transition: transform 0.2s;
+		}
+		.service-card:hover {
+			transform: translateY(-8px) scale(1.03);
+		}
+		.service-card img {
+			width: 80px;
+			height: 80px;
+			object-fit: cover;
+			border-radius: 50%;
+			margin-bottom: 18px;
+			border: 3px solid #80DEEA;
+		}
+		.service-card h3 {
+			color: #5D4037;
+			margin-bottom: 10px;
+		}
+		.service-card p {
+			color: #5D4037;
+			font-size: 1rem;
+		}
+		.about-section {
+			background: #80DEEA;
+			color: #5D4037;
+			border-radius: 30px;
+			max-width: 900px;
+			margin: 60px auto 0 auto;
+			padding: 40px 30px;
+			text-align: center;
+			box-shadow: 0 4px 16px rgba(93,64,55,0.08);
+		}
+		.about-section h2 {
+			color: #5D4037;
+			margin-bottom: 18px;
+		}
+		.about-section p {
+			font-size: 1.15rem;
+		}
+		.contact-section {
+			background: #FFAB91;
+			color: #5D4037;
+			border-radius: 30px;
+			max-width: 900px;
+			margin: 60px auto 0 auto;
+			padding: 40px 30px;
+			text-align: center;
+			box-shadow: 0 4px 16px rgba(93,64,55,0.08);
+		}
+		.contact-section h2 {
+			color: #5D4037;
+			margin-bottom: 18px;
+		}
+		.contact-section p, .contact-section a {
+			color: #5D4037;
+			font-size: 1.1rem;
+		}
+		@media (max-width: 900px) {
+			.services-row { flex-direction: column; align-items: center; }
+		}
+	</style>
+</head>
+<body>
+	<!-- Header and navigation removed as requested -->
+
+	<section class="hero-bg">
+		<h1>Caring For Your Pets Like Family</h1>
+		<p>Providing grooming, vaccinations, and wellness programs for your beloved pets.</p>
+		<a href="contact.html" class="btn">Book an Appointment</a>
+	</section>
+
+	<h2 class="section-title">Our Services</h2>
+	<div class="services-row">
+		<div class="service-card">
+			<img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=200&q=80" alt="Wellness Exams">
+			<h3>Wellness Exams</h3>
+			<p>Regular check-ups to keep your pets healthy and happy.</p>
+		</div>
+		<div class="service-card">
+			<img src="https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=200&q=80" alt="Microchipping">
+			<h3>Microchipping</h3>
+			<p>Permanent identification to ensure your pet's safety.</p>
+		</div>
+		<div class="service-card">
+			<img src="https://images.unsplash.com/photo-1518715308788-3005759c61d3?auto=format&fit=crop&w=200&q=80" alt="Vaccinations" style="display:none;">
+			<img src="https://images.unsplash.com/photo-1518715308788-3005759c61d3?auto=format&fit=crop&w=200&q=80" alt="Vaccinations" style="display:none;">
+			<img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=200&q=80" alt="Vaccinations" />
+			<h3>Vaccinations</h3>
+			<p>Protect your pet with a range of essential vaccines.</p>
+		</div>
+		<div class="service-card">
+			<img src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?auto=format&fit=crop&w=200&q=80" alt="Surgery">
+			<h3>Surgery</h3>
+			<p>Routine and advanced surgical care for your pets.</p>
+		</div>
+	</div>
+	<div style="text-align:center; margin-bottom:40px;">
+		<a href="services.html" class="btn" style="background:#80DEEA; color:#5D4037;">View All Services</a>
+	</div>
+
+	<section class="about-section">
+		<h2>About Our Pet Health Clinic</h2>
+		<p>We are dedicated to creating a welcoming and caring environment for pets and their owners. Our team is passionate about delivering the best possible care for your furry companions, offering a full range of services to meet your pets' diverse needs.</p>
+		<a href="about.html" class="btn" style="background:#5D4037; color:#fff;">Learn More</a>
+	</section>
+
+	<section class="contact-section">
+		<h2>Keep in Touch</h2>
+		<p><strong>Opening Hours:</strong> 7:00 AM - 10:00 PM (Mon-Sat), 9:00 AM - 6:00 PM (Sun)</p>
+		<p><strong>Address:</strong> 500 Main Street, Anytown, USA</p>
+		<p><strong>Email:</strong> <a href="mailto:info@pethealthclinic.com">info@pethealthclinic.com</a></p>
+		<p><strong>Tel:</strong> (123) 456-7890</p>
+		<a href="contact.html" class="btn" style="background:#FFAB91; color:#5D4037;">Contact Us</a>
+	</section>
+
+	<footer>
+		&copy; 2025 Pet Health Clinic. All rights reserved.
+	</footer>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Pet Health Clinic | Home</title>
+	<link rel="stylesheet" href="../css/style.css">
+	<style>
+		.hero-bg {
+			background: linear-gradient(rgba(255,171,145,0.7), rgba(128,222,234,0.6)), url('https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+			color: #fff;
+			text-align: center;
+			padding: 120px 20px 80px 20px;
+			border-radius: 0 0 40px 40px;
+
+			<h3>Microchipping</h3>
+			<p>Permanent identification to ensure your pet's safety.</p>
+		</div>
+		<div class="service-card">
+			<img src="https://images.unsplash.com/photo-1518715308788-3005759c61d3?auto=format&fit=crop&w=200&q=80" alt="Vaccinations">
+			<h3>Vaccinations</h3>
+			<p>Protect your pet with a range of essential vaccines.</p>
+		</div>
+		<div class="service-card">
+			<img src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?auto=format&fit=crop&w=200&q=80" alt="Surgery">
+			<h3>Surgery</h3>
+			<p>Routine and advanced surgical care for your pets.</p>
+		</div>
+	</div>
+	<div style="text-align:center; margin-bottom:40px;">
+		<a href="services.html" class="btn" style="background:#80DEEA; color:#5D4037;">View All Services</a>
+	</div>
+
+	<section class="about-section">
+		<h2>About Our Pet Health Clinic</h2>
+		<p>We are dedicated to creating a welcoming and caring environment for pets and their owners. Our team is passionate about delivering the best possible care for your furry companions, offering a full range of services to meet your pets' diverse needs.</p>
+		<a href="about.html" class="btn" style="background:#5D4037; color:#fff;">Learn More</a>
+	</section>
+
+	<section class="contact-section">
+		<h2>Keep in Touch</h2>
+		<p><strong>Opening Hours:</strong> 7:00 AM - 10:00 PM (Mon-Sat), 9:00 AM - 6:00 PM (Sun)</p>
+		<p><strong>Address:</strong> 500 Main Street, Anytown, USA</p>
+		<p><strong>Email:</strong> <a href="mailto:info@pethealthclinic.com">info@pethealthclinic.com</a></p>
+		<p><strong>Tel:</strong> (123) 456-7890</p>
+		<a href="contact.html" class="btn" style="background:#FFAB91; color:#5D4037;">Contact Us</a>
+	</section>
+
+	<footer>
+		&copy; 2025 Pet Health Clinic. All rights reserved.
+	</footer>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Pet Health Clinic | Home</title>
+	<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+	<header>
+		<div class="logo">🐾 Pet Health Clinic</div>
+		<nav>
+			<ul>
+				<li><a href="index.html" class="active">Home</a></li>
+				<li><a href="about.html">About</a></li>
+				<li><a href="services.html">Services</a></li>
+				<li><a href="blog.html">Blog</a></li>
+				<li><a href="contact.html">Contact</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<section class="hero">
+		<h1>Caring For Your Pets Like Family</h1>
+		<p>Providing grooming, vaccinations, and wellness programs for your beloved pets.</p>
+		<img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=600&q=80" alt="Happy dog and cat" style="max-width:350px; border-radius:20px; margin:20px 0; box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+		<br>
+		<a href="contact.html" class="btn">Book an Appointment</a>
+	</section>
+
+	<section class="preview">
+		<h2>Our Services</h2>
+		<div class="cards">
+			<div class="card">
+				<img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=400&q=80" alt="Wellness Exams">
+				<h3>Wellness Exams</h3>
+				<p>Regular check-ups to keep your pets healthy and happy.</p>
+			</div>
+			<div class="card">
+				<img src="https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=400&q=80" alt="Microchipping">
+				<h3>Microchipping</h3>
+				<p>Permanent identification to ensure your pet's safety.</p>
+			</div>
+			<div class="card">
+				<img src="https://images.unsplash.com/photo-1518715308788-3005759c61d3?auto=format&fit=crop&w=400&q=80" alt="Vaccinations">
+				<h3>Vaccinations</h3>
+				<p>Protect your pet with a range of essential vaccines.</p>
+			</div>
+			<div class="card">
+				<img src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?auto=format&fit=crop&w=400&q=80" alt="Surgery">
+				<h3>Surgery</h3>
+				<p>Routine and advanced surgical care for your pets.</p>
+			</div>
+		</div>
+		<div style="margin-top:20px;">
+			<a href="services.html" class="btn" style="background:#80DEEA; color:#5D4037;">View All Services</a>
+		</div>
+	</section>
+
+	<section class="preview" style="background:#FFAB91; color:#5D4037;">
+		<h2>About Our Pet Health Clinic</h2>
+		<p>We are dedicated to creating a welcoming and caring environment for pets and their owners. Our team is passionate about delivering the best possible care for your furry companions, offering a full range of services to meet your pets' diverse needs.</p>
+		<a href="about.html" class="btn" style="background:#5D4037; color:#fff;">Learn More</a>
+	</section>
+
+	<section class="preview" style="background:#80DEEA; color:#5D4037;">
+		<h2>Keep in Touch</h2>
+		<p><strong>Opening Hours:</strong> 7:00 AM - 10:00 PM (Mon-Sat), 9:00 AM - 6:00 PM (Sun)</p>
+		<p><strong>Address:</strong> 500 Main Street, Anytown, USA</p>
+		<p><strong>Email:</strong> <a href="mailto:info@pethealthclinic.com" style="color:#5D4037;">info@pethealthclinic.com</a></p>
+		<p><strong>Tel:</strong> (123) 456-7890</p>
+		<a href="contact.html" class="btn" style="background:#FFAB91; color:#5D4037;">Contact Us</a>
+	</section>
+
+	<footer>
+		&copy; 2025 Pet Health Clinic. All rights reserved.
+	</footer>
+</body>
+</html>
